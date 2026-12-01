@@ -3,13 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aanya — The Unknown File // Computer Science & AI Explorer</title>
-  <meta name="description" content="The Unknown File — Portfolio of Aanya, Computer Science student exploring AI, web engineering, and meaningful digital creations.">
+  <title>Aanya's World // 3D Interactive House & Personal Portfolio</title>
+  <meta name="description" content="Step inside Aanya's World — the interactive 3D study room and personal portfolio of Aanya Ahuja, first-year B.Tech CSE (AI/ML) student at Newton School of Technology.">
 
-  <!-- Google Fonts: Playfair Display (editorial serif) + Plus Jakarta Sans (crisp body) + Courier Prime (vintage dossier mono) -->
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans + Courier Prime -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Three.js 3D Engine & GSAP Animation Suite (Local with CDN Fallback) -->
+  <script src="libs/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+  <script src="libs/gsap.min.js"></script>
+  <script>
+    if (typeof gsap === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>');
+    }
+  </script>
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -17,532 +31,345 @@
 <body>
 
   <!-- ========================================================================
-       1. OPENING SCREEN: THE INVESTIGATION ROOM
-       Full-screen first-person interactive detective experience
+       1. OPENING SCENE: THE INVESTIGATION ROOM (Entrance Desk)
+       Preserved first-person detective desk with flashlight & realistic hands.
        ======================================================================== -->
-  <div id="investigation-room" role="region" aria-label="Investigation Room Experience">
-    
-    <!-- Realistic Photographic Desk Scene Background -->
-    <div class="room-backdrop" id="room-backdrop"></div>
+  <section id="opening-scene" role="region" aria-label="Investigation Room Entrance">
+    <div class="room-backdrop"></div>
+    <div class="flashlight-overlay"></div>
+    <div class="flashlight-beam-glow"></div>
 
-    <!-- Dark Ambient Shadow Layer with Dynamic Flashlight Aperture -->
-    <div class="flashlight-overlay" id="flashlight-overlay"></div>
+    <!-- Entrance Desk Header -->
+    <div class="desk-header-info">
+      <div class="desk-badge">CASE NO. 001 // ENTRANCE PORTAL</div>
+      <h1 class="desk-title">THE UNKNOWN FILE</h1>
+      <p class="desk-subtitle">Every detail tells a story. Examine the desk or step inside the house.</p>
+    </div>
 
-    <!-- Warm Golden Flashlight Beam Glow -->
-    <div class="flashlight-beam-glow" id="flashlight-beam-glow"></div>
-
-    <!-- Floating Atmospheric Dust Canvas -->
-    <canvas id="dust-canvas"></canvas>
-
-    <!-- Interactive Clue Hotspots on Desk -->
-    <div class="clue-hotspot clue-folder" data-clue="dossier" title="Inspect Confidential Dossier">
+    <!-- Desk Clue Hotspots (Functional Investigation Clues) -->
+    <div class="clue-hotspot clue-folder" data-clue="clue-dossier" title="Inspect Introduction">
       <span>01</span>
       <div class="clue-popover">
-        <span class="clue-popover-tag">Exhibit #1 • Dossier</span>
-        <h4 class="clue-popover-title">Case File: Aanya</h4>
-        <p class="clue-popover-desc">A confidential archive detailing a curious Computer Science student driven by AI, logic, and creative problem-solving.</p>
+        <span class="clue-popover-tag">Note #1 • Profile</span>
+        <h4 class="clue-popover-title">About: Aanya Ahuja</h4>
+        <p class="clue-popover-desc">First-year B.Tech CSE (AI/ML) student at Newton School of Technology building projects and open-source work.</p>
+        <button class="clue-inspect-btn" type="button" data-clue="clue-dossier">Read Introduction 🔍</button>
       </div>
     </div>
 
-    <div class="clue-hotspot clue-polaroid" data-clue="photo" title="Inspect Photographic Clue">
+    <div class="clue-hotspot clue-polaroid" data-clue="clue-photo" title="Inspect Creative Interests">
       <span>02</span>
       <div class="clue-popover">
-        <span class="clue-popover-tag">Exhibit #2 • Artifact</span>
-        <h4 class="clue-popover-title">Field Snapshot</h4>
-        <p class="clue-popover-desc">Photographs from creative media explorations, framing ideas through storytelling and cinematography.</p>
+        <span class="clue-popover-tag">Note #2 • Craft</span>
+        <h4 class="clue-popover-title">Visual Storytelling</h4>
+        <p class="clue-popover-desc">Photography, filmmaking, and creative work shaping thoughtful interactive design.</p>
+        <button class="clue-inspect-btn" type="button" data-clue="clue-photo">Examine Notes 📷</button>
       </div>
     </div>
 
-    <div class="clue-hotspot clue-journal" data-clue="journal" title="Inspect Research Notes">
+    <div class="clue-hotspot clue-journal" data-clue="clue-journal" title="Inspect Technical Log">
       <span>03</span>
       <div class="clue-popover">
-        <span class="clue-popover-tag">Exhibit #3 • Logbook</span>
-        <h4 class="clue-popover-title">Investigation Notes</h4>
-        <p class="clue-popover-desc">Handwritten algorithms, Python scripts, responsive layout sketches, and LLM experiments.</p>
+        <span class="clue-popover-tag">Note #3 • Logbook</span>
+        <h4 class="clue-popover-title">Engineering Notes</h4>
+        <p class="clue-popover-desc">Python, JavaScript, Next.js, TypeScript, Bash scripting, and Three.js experiments.</p>
+        <button class="clue-inspect-btn" type="button" data-clue="clue-journal">Read Study Log 📖</button>
       </div>
     </div>
 
-    <div class="clue-hotspot clue-coffee" data-clue="fuel" title="Inspect Evidence Mug">
+    <div class="clue-hotspot clue-coffee" data-clue="clue-fuel" title="Inspect Daily Routine">
       <span>04</span>
       <div class="clue-popover">
-        <span class="clue-popover-tag">Exhibit #4 • Routine</span>
-        <h4 class="clue-popover-title">Midnight Fuel</h4>
-        <p class="clue-popover-desc">Fresh coffee and disciplined hours spent building, debugging, and continuously challenging myself.</p>
+        <span class="clue-popover-tag">Note #4 • Routine</span>
+        <h4 class="clue-popover-title">Daily Discipline</h4>
+        <p class="clue-popover-desc">Deliberate practice, fitness, and learning by building one project at a time.</p>
+        <button class="clue-inspect-btn" type="button" data-clue="clue-fuel">Inspect Routine ☕</button>
       </div>
     </div>
 
-    <!-- First-Person Realistic Hands Layer -->
-    <div class="hands-container">
-      <!-- Left Hand holding Vintage Flashlight (Dynamically angles towards cursor) -->
-      <div class="hand-left" id="hand-left">
-        <img src="assets/hand_flashlight.png" alt="Investigator's left hand holding vintage brass flashlight pointing into the room">
-      </div>
-
-      <!-- Right Hand examining Desk Clues (Subtle organic sway & proximity reaction) -->
-      <div class="hand-right" id="hand-right">
-        <img src="assets/hand_clues.png" alt="Investigator's right hand examining evidence documents on the desk">
-      </div>
-    </div>
-
-    <!-- Opening Screen Header & Investigation Info -->
-    <div class="room-header">
-      <div class="room-badge">CASE NO. 001 // CONFIDENTIAL</div>
-      <h1 class="room-title">THE UNKNOWN FILE</h1>
-      <p class="room-subtitle">Every detail tells a story. Move your flashlight to examine the clues.</p>
-    </div>
-
-    <!-- Sound & Ambient Controls -->
-    <div class="room-controls">
-      <button class="room-icon-btn" id="room-sound-toggle" aria-label="Toggle Room Atmosphere Sound">
-        🔈 Ambience: OFF
-      </button>
-    </div>
-
-    <!-- ENTER PORTFOLIO BUTTON (Bottom Right) -->
-    <div class="room-enter-wrapper">
-      <button class="btn-enter-portfolio" id="btn-enter-portfolio" aria-label="Enter Personal Portfolio">
-        <span>ENTER DOSSIER</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-    </div>
-
-  </div>
-
-  <!-- Warm Light Sweep Flash Transition Overlay -->
-  <div id="room-transition-flash" aria-hidden="true"></div>
-
-  <!-- ========================================================================
-       2. MAIN PORTFOLIO EXPERIENCE
-       Warm, bright, editorial cream & caramel portfolio
-       ======================================================================== -->
-  <div id="main-portfolio">
-    
-    <!-- Top Navigation Bar -->
-    <header class="site-nav" role="banner">
-      <div class="nav-inner">
-        <a href="#hero" class="nav-logo" aria-label="Return to Top">
-          <span>AANYA</span>
-          <span class="nav-logo-badge">FILE: 001</span>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav role="navigation" aria-label="Main Navigation">
-          <ul class="nav-menu">
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#skills" class="nav-link">Skills</a></li>
-            <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
-            <li><a href="#achievements" class="nav-link">Achievements</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <!-- Nav Right Actions -->
-        <div class="nav-actions">
-          <button class="btn-reopen-room js-reopen-room" title="Return to Detective Room">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            Re-examine Room
-          </button>
-          <a href="#contact" class="btn-nav-connect">LET'S CONNECT</a>
-          <button class="btn-mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Navigation Drawer -->
-      <div class="mobile-nav-drawer" id="mobile-nav-drawer">
-        <a href="#about" class="mobile-nav-link">About</a>
-        <a href="#skills" class="mobile-nav-link">Skills</a>
-        <a href="#hobbies" class="mobile-nav-link">Hobbies</a>
-        <a href="#achievements" class="mobile-nav-link">Achievements</a>
-        <a href="#projects" class="mobile-nav-link">Projects</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
-        <button class="btn-reopen-room js-reopen-room" style="margin-top: 8px;">
-          🔍 Re-enter Detective Room
+    <!-- TWO FUNCTIONAL LIGHTING CHOICES BEFORE ENTERING -->
+    <div class="opening-enter-wrapper" id="opening-enter-choices">
+      <div class="enter-choices-label">SELECT LIGHTING CONDITION // STEP INSIDE</div>
+      <div class="enter-choices-buttons">
+        <button class="btn-enter-house btn-enter-light-on" id="btn-enter-light-on" type="button" aria-label="Enter Aanya's World with Light ON" onclick="enterHouseExperience(true)">
+          <span class="enter-btn-icon">💡</span>
+          <span class="enter-btn-text">ENTER WITH LIGHT ON</span>
+        </button>
+        <button class="btn-enter-house btn-enter-light-off" id="btn-enter-light-off" type="button" aria-label="Enter Aanya's World with Light OFF" onclick="enterHouseExperience(false)">
+          <span class="enter-btn-icon">🔦</span>
+          <span class="enter-btn-text">ENTER WITH LIGHT OFF</span>
         </button>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <!-- Main Content Sections -->
-    <main role="main">
+  <!-- ========================================================================
+       2. THREE.JS 3D HOUSE VIEWPORT (Aanya's Interactive World)
+       Full 360-degree interactive residence containing Main Room, Study Desk,
+       Creative Corner, Project Workspace, and Achievement Wall.
+       ======================================================================== -->
+  <div id="house-viewport" role="main" aria-label="Aanya's 3D Interactive House">
+    <canvas id="house-canvas"></canvas>
 
-      <!-- ====================================================================
-           HERO SECTION: THE PERSON BEHIND THE FILE
-           ==================================================================== -->
-      <section id="hero" class="hero-section">
-        <div class="hero-grid">
-          
-          <!-- Left Column: Copy & Actions -->
-          <div class="hero-content">
-            <span class="section-eyebrow">THE PERSON BEHIND THE FILE</span>
-            <h1 class="hero-heading">
-              Hi, I'm <span class="hero-heading-name">Aanya</span>.
-            </h1>
-            <p class="hero-copy-lead">
-              I'm a curious Computer Science student who loves coding, exploring technology, building meaningful things, and continuously challenging myself.
-            </p>
-            <p class="hero-copy-sub">
-              I'm interested in AI, problem-solving, and turning ideas into useful real-world solutions.
-            </p>
+    <!-- Dynamic 3D flashlight beam glow overlay that follows the mouse in house mode -->
+    <div class="house-flashlight-overlay" id="house-flashlight-overlay" aria-hidden="true"></div>
+    <div class="house-flashlight-beam" id="house-flashlight-beam" aria-hidden="true"></div>
+  </div>
 
-            <div class="hero-buttons-row">
-              <a href="#about" class="btn-primary">
-                EXPLORE MY WORLD
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-              <a href="#contact" class="btn-secondary">
-                CONTACT ME
-              </a>
-            </div>
+  <!-- Floating Atmospheric Dust Canvas -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
 
-            <!-- Current Status Card -->
-            <div class="hero-status-card">
-              <div class="status-dot"></div>
-              <div>
-                <span class="status-label">CURRENT STATUS</span>
-                <span class="status-text">Learning. Building. Growing.</span>
-              </div>
-            </div>
-          </div>
+  <!-- ========================================================================
+       3. PERSISTENT INVESTIGATOR HANDS RIG
+       Hands remain present in first-person view, holding flashlight in 3D
+       and physically interacting with objects when inspected.
+       ======================================================================== -->
+  <div id="persistent-hands-rig" aria-hidden="true">
+    <div class="hand-left-flashlight" id="hand-left-flashlight">
+      <img src="assets/hand_flashlight.png" alt="Investigator's left hand holding vintage brass flashlight">
+    </div>
+    <div class="hand-right-examiner" id="hand-right-examiner">
+      <img src="assets/hand_clues.png" alt="Investigator's right hand interacting with room objects">
+    </div>
+  </div>
 
-          <!-- Right Column: Framed Editorial Portrait -->
-          <div class="hero-portrait-wrapper">
-            <div class="portrait-frame-outer">
-              <!-- Vintage Corner Brackets -->
-              <div class="portrait-corner corner-tl"></div>
-              <div class="portrait-corner corner-tr"></div>
-              <div class="portrait-corner corner-bl"></div>
-              <div class="portrait-corner corner-br"></div>
+  <!-- ========================================================================
+       TYPOGRAPHIC NAVIGATION INDEX (7 Borderless Room Sections — No Cards)
+       ABOUT | SKILLS | PROJECTS | GITHUB | HOBBIES | ACHIEVEMENTS | CONTACT
+       ======================================================================== -->
+  <nav class="floating-exhibits-nav" id="floating-exhibits-nav" aria-label="Study Room Sections Navigation">
+    <div class="exhibits-rack" id="exhibits-rack">
+      <button class="typographic-nav-item" id="nav-exhibit-about" data-station="about" type="button" aria-label="About Me">
+        <span class="nav-index">01</span>
+        <span class="nav-word">ABOUT</span>
+      </button>
+      <span class="nav-separator" aria-hidden="true">·</span>
+      <button class="typographic-nav-item" id="nav-exhibit-skills" data-station="skills" type="button" aria-label="Skills">
+        <span class="nav-index">02</span>
+        <span class="nav-word">SKILLS</span>
+      </button>
+      <span class="nav-separator" aria-hidden="true">·</span>
+      <button class="typographic-nav-item" id="nav-exhibit-projects" data-station="projects" type="button" aria-label="Projects">
+        <span class="nav-index">03</span>
+        <span class="nav-word">PROJECTS</span>
+      </button>
+      <span class="nav-separator" aria-hidden="true">·</span>
+      <button class="typographic-nav-item" id="nav-exhibit-github" data-station="github" type="button" aria-label="GitHub Contributions">
+        <span class="nav-index">04</span>
+        <span class="nav-word">GITHUB</span>
+      </button>
+      <span class="nav-separator" aria-hidden="true">·</span>
+      <button class="typographic-nav-item" id="nav-exhibit-hobbies" data-station="hobbies" type="button" aria-label="Hobbies">
+        <span class="nav-index">05</span>
+        <span class="nav-word">HOBBIES</span>
+      </button>
+      <span class="nav-separator" aria-hidden="true">·</span>
+      <button class="typographic-nav-item" id="nav-exhibit-achievements" data-station="achievements" type="button" aria-label="Achievements">
+        <span class="nav-index">06</span>
+        <span class="nav-word">ACHIEVEMENTS</span>
+      </button>
+      <span class="nav-separator" aria-hidden="true">·</span>
+      <button class="typographic-nav-item" id="nav-exhibit-contact" data-station="contact" type="button" aria-label="Contact">
+        <span class="nav-index">07</span>
+        <span class="nav-word">CONTACT</span>
+      </button>
+    </div>
+  </nav>
 
-              <div class="portrait-img-box">
-                <img 
-                  id="hero-portrait-img"
-                  src="assets/aanya_portrait.jpg" 
-                  alt="Aanya - Computer Science Student & AI Explorer"
-                  class="portrait-image"
-                >
-              </div>
+  <!-- ========================================================================
+       CINEMATIC AANYA NAME ASSEMBLY INTRO
+       Scattered investigation note letters assembling with golden light sweep.
+       ======================================================================== -->
+  <div class="aanya-cinematic-intro" id="aanya-cinematic-intro" aria-hidden="true">
+    <div class="letters-scatter-tray" id="letters-scatter-tray">
+      <span class="scatter-letter-tile" data-char="A"><span class="letter-char">A</span></span>
+      <span class="scatter-letter-tile" data-char="A"><span class="letter-char">A</span></span>
+      <span class="scatter-letter-tile" data-char="N"><span class="letter-char">N</span></span>
+      <span class="scatter-letter-tile" data-char="Y"><span class="letter-char">Y</span></span>
+      <span class="scatter-letter-tile" data-char="A"><span class="letter-char">A</span></span>
+      <div class="intro-golden-light-sweep" id="intro-golden-light-sweep"></div>
+    </div>
+    <div class="intro-tagline-text" id="intro-tagline-text">
+      Curious mind. Creative thinking. Building the unexpected.
+    </div>
+  </div>
 
-              <div class="portrait-caption-box">
-                <span class="portrait-caption-tag">SUBJECT: AANYA | ALWAYS LEARNING</span>
-                <span class="portrait-caption-id">#CS-2026</span>
-              </div>
-            </div>
-          </div>
+  <!-- ========================================================================
+       CUSTOM MAGNIFYING GLASS CURSOR
+       Brass rim, optical glass lens, focus crosshair, and inspection glow.
+       ======================================================================== -->
+  <div class="magnifying-glass-cursor" id="magnifying-glass-cursor" aria-hidden="true">
+    <div class="lens-brass-rim">
+      <div class="lens-glass">
+        <div class="lens-specular-glint"></div>
+        <div class="lens-focus-ring"></div>
+        <div class="lens-center-reticle"></div>
+      </div>
+      <div class="lens-handle"></div>
+    </div>
+  </div>
 
-        </div>
-      </section>
+  <!-- 3D Hotspot Interactive HTML Markers Container -->
+  <div id="hotspots-container" aria-live="polite"></div>
 
-      <!-- ====================================================================
-           ABOUT ME SECTION
-           ==================================================================== -->
-      <section id="about" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">GET TO KNOW ME</span>
-          <h2 class="section-title">About Me</h2>
-          <p class="section-lead">A glimpse into my background, mindset, and what keeps me constantly exploring.</p>
-        </div>
+  <!-- ========================================================================
+       3D ACHIEVEMENTS & CERTIFICATIONS CIRCULAR ORBIT EXPERIENCE
+       Authentic 3D circular orbit of unframed floating archival certificate images,
+       drag & touch swipe, amber glow, and card-free caption inspection.
+       ======================================================================== -->
+  <div id="achievements-orbit-stage" class="achievements-orbit-stage" aria-label="3D Achievements Orbit Experience" aria-hidden="true">
+    <!-- Moody Detective Radial Atmosphere Glow & Ambient Lighting Backdrop -->
+    <div class="orbit-atmospheric-backdrop" aria-hidden="true">
+      <div class="orbit-glow-core"></div>
+      <div class="orbit-vignette-layer"></div>
+      <div class="orbit-ambient-particles" id="orbit-ambient-particles"></div>
+    </div>
 
-        <div class="about-grid">
-          
-          <!-- Story & Personal Values -->
-          <div class="about-story">
-            <p class="about-story-highlight">
-              "Technology is at its best when it solves genuine human problems and sparks real curiosity."
-            </p>
-            <p>
-              I am a Computer Science student driven by an insatiable curiosity about how software works and how artificial intelligence is transforming how we learn, create, and build. Whether I am untangling a tricky algorithm, structuring responsive interfaces, or diving into machine learning foundations, I find joy in the process of constant refinement.
-            </p>
-            <p>
-              Outside of academia, I believe in disciplined self-improvement. From bodyweight training and calisthenics to capturing visual perspectives through photography and filmmaking, I approach every craft with the same patience: observe the fundamentals, practice consistently, and iterate every day.
-            </p>
+    <!-- Header Control Bar & Live Status -->
+    <div class="orbit-header-bar">
+      <!-- Live Counter -->
+      <div class="orbit-counter-badge" id="orbit-counter-badge" title="Active Certificate Index">
+        <span class="counter-curr" id="orbit-counter-curr">01</span>
+        <span class="counter-slash">/</span>
+        <span class="counter-total" id="orbit-counter-total">05</span>
+      </div>
 
-            <!-- Three Core Personal Value Cards -->
-            <div class="values-grid">
-              <div class="value-card">
-                <div class="value-card-icon">📖</div>
-                <h4 class="value-card-title">ALWAYS LEARNING</h4>
-                <p class="value-card-desc">Staying humble, asking thoughtful questions, and embracing new challenges.</p>
-              </div>
-              <div class="value-card">
-                <div class="value-card-icon">🎯</div>
-                <h4 class="value-card-title">CODE WITH PURPOSE</h4>
-                <p class="value-card-desc">Writing clean, purposeful code that translates ideas into practical solutions.</p>
-              </div>
-              <div class="value-card">
-                <div class="value-card-icon">✨</div>
-                <h4 class="value-card-title">EXPLORE & CREATE</h4>
-                <p class="value-card-desc">Merging logical engineering with creative design and visual storytelling.</p>
-              </div>
-            </div>
-          </div>
+      <!-- Subtle Instruction -->
+      <div class="orbit-instruction-badge" id="orbit-instruction-badge">
+        <span class="pulse-beacon"></span>
+        <span class="badge-text">Select any certificate to examine in full detail</span>
+      </div>
 
-          <!-- Personal Information Dossier Card -->
-          <div class="dossier-card">
-            <h3 class="dossier-title">Candidate Profile</h3>
-            <div class="dossier-fields">
-              <div class="dossier-item">
-                <div class="dossier-icon">👤</div>
-                <div class="dossier-meta">
-                  <span class="dossier-label">Name</span>
-                  <span class="dossier-val">Aanya</span>
-                </div>
-              </div>
+      <!-- Return to Study Button -->
+      <button class="orbit-return-btn" id="btn-close-achievements-orbit" type="button" aria-label="Return to Study View" title="Return to Study Room [ESC]">
+        <span class="return-arrow">⤹</span>
+        <span class="return-text">Return to Study</span>
+        <span class="return-key">[ESC]</span>
+      </button>
+    </div>
 
-              <div class="dossier-item">
-                <div class="dossier-icon">🎓</div>
-                <div class="dossier-meta">
-                  <span class="dossier-label">Education</span>
-                  <span class="dossier-val">Computer Science Student</span>
-                </div>
-              </div>
+    <!-- 3D Perspective Orbit Container -->
+    <div class="orbit-3d-scene" id="orbit-3d-scene" role="region" aria-label="Circular 3D Orbit of Certificates">
+      <!-- Invisible Central Axis & Rotating Ring -->
+      <div class="orbit-carousel-axis" id="orbit-carousel-axis">
+        <!-- Certificate 3D Plates will be dynamically mounted by script.js -->
+      </div>
+    </div>
 
-              <div class="dossier-item">
-                <div class="dossier-icon">💡</div>
-                <div class="dossier-meta">
-                  <span class="dossier-label">Focus</span>
-                  <span class="dossier-val">Programming, Development & AI</span>
-                </div>
-              </div>
+    <!-- Front Certificate Dynamic Headline & Category Tag -->
+    <div class="orbit-active-caption" id="orbit-active-caption">
+      <div class="caption-tag" id="orbit-caption-tag">QUANTITATIVE FINANCE // GOLD TIER</div>
+      <h3 class="caption-title" id="orbit-caption-title">Certificate of Accomplishment — GOLD LEVEL</h3>
+      <div class="caption-org" id="orbit-caption-org">WorldQuant BRAIN · WorldQuant Challenge®</div>
+    </div>
 
-              <div class="dossier-item">
-                <div class="dossier-icon">📍</div>
-                <div class="dossier-meta">
-                  <span class="dossier-label">Location</span>
-                  <span class="dossier-val">India</span>
-                </div>
-              </div>
+    <!-- Bottom Controls: Orbit Navigation Dots and Left/Right Cycle Arrows -->
+    <div class="orbit-controls-bar">
+      <button class="orbit-arrow-btn orbit-prev" id="btn-orbit-prev" type="button" aria-label="Previous Certificate" title="Previous Certificate [←]">
+        <span>❮</span>
+      </button>
 
-              <div class="dossier-item">
-                <div class="dossier-icon">✉️</div>
-                <div class="dossier-meta">
-                  <span class="dossier-label">Email</span>
-                  <span class="dossier-val">aanyaahuja.dev@gmail.com</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="orbit-nav-dots" id="orbit-nav-dots" role="tablist" aria-label="Certificate Navigation Dots">
+        <!-- Interactive dots -->
+      </div>
 
-        </div>
-      </section>
+      <button class="orbit-arrow-btn orbit-next" id="btn-orbit-next" type="button" aria-label="Next Certificate" title="Next Certificate [→]">
+        <span>❯</span>
+      </button>
+    </div>
 
-      <!-- ====================================================================
-           PROGRAMMING & TECH SKILLS SECTION
-           ==================================================================== -->
-      <section id="skills" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">MY TOOLKIT</span>
-          <h2 class="section-title">Skills & Technologies</h2>
-          <p class="section-lead">A transparent view of what I am comfortable building with and what I am actively learning.</p>
-        </div>
-
-        <div class="skills-wrapper">
-          <!-- Filter Tabs -->
-          <div class="skills-filter-row">
-            <button class="filter-btn active" data-category="all">All Toolkit</button>
-            <button class="filter-btn" data-category="core">Core Languages</button>
-            <button class="filter-btn" data-category="web">Web & UI</button>
-            <button class="filter-btn" data-category="ai">AI & Machine Learning</button>
-            <button class="filter-btn" data-category="tools">Tools & Version Control</button>
-          </div>
-
-          <!-- Dynamic Skills Grid Container -->
-          <div class="skills-grid" id="skills-grid-container">
-            <!-- Populated dynamically from script.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           HOBBIES & INTERESTS (BEYOND THE SCREEN)
-           ==================================================================== -->
-      <section id="hobbies" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">BEYOND THE SCREEN</span>
-          <h2 class="section-title">Things I Love</h2>
-          <p class="section-lead">The disciplines, passions, and creative outlets that recharge my mind and fuel my energy.</p>
-        </div>
-
-        <!-- Dynamic Hobbies Grid Container -->
-        <div class="hobbies-grid" id="hobbies-grid-container">
-          <!-- Populated dynamically from script.js -->
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           ACHIEVEMENTS & EXPERIENCE
-           ==================================================================== -->
-      <section id="achievements" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">THE JOURNEY SO FAR</span>
-          <h2 class="section-title">Achievements & Experience</h2>
-          <p class="section-lead">Key milestones, collaborative initiatives, hackathons, and learning chapters along the way.</p>
-        </div>
-
-        <div class="timeline-wrapper">
-          <div class="timeline-line"></div>
-          <div class="timeline-items" id="achievements-timeline-container">
-            <!-- Populated dynamically from script.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           PROJECTS SECTION
-           ==================================================================== -->
-      <section id="projects" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">THINGS I'VE BUILT</span>
-          <h2 class="section-title">Selected Projects</h2>
-          <p class="section-lead">Practical applications, interactive web tools, and exploratory builds.</p>
-        </div>
-
-        <!-- Dynamic Projects Grid Container -->
-        <div class="projects-grid" id="projects-grid-container">
-          <!-- Populated dynamically from script.js -->
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           CONTACT SECTION
-           ==================================================================== -->
-      <section id="contact" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">LET'S TALK</span>
-          <h2 class="section-title">Have an idea? Let's connect.</h2>
-          <p class="section-lead">Whether it's discussing a project, exploring AI, sharing study notes, or collaborative opportunities, I'd love to hear from you.</p>
-        </div>
-
-        <div class="contact-grid">
-          
-          <!-- Left Column: Social Cards -->
-          <div class="contact-info-col">
-            <p class="contact-lead">
-              I am always excited to connect with fellow students, developers, mentors, and creative builders. Feel free to reach out across any of these channels:
-            </p>
-
-            <div class="contact-cards-list">
-              <a href="mailto:aanyaahuja.dev@gmail.com" class="contact-item-card">
-                <div class="contact-card-icon">✉️</div>
-                <div>
-                  <span class="contact-card-label">Email Transmission</span>
-                  <span class="contact-card-val">aanyaahuja.dev@gmail.com</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/aanyaahuja" target="_blank" rel="noopener noreferrer" class="contact-item-card">
-                <div class="contact-card-icon">🐙</div>
-                <div>
-                  <span class="contact-card-label">GitHub Repository</span>
-                  <span class="contact-card-val">github.com/aanyaahuja</span>
-                </div>
-              </a>
-
-              <a href="https://linkedin.com/in/aanyaahuja" target="_blank" rel="noopener noreferrer" class="contact-item-card">
-                <div class="contact-card-icon">💼</div>
-                <div>
-                  <span class="contact-card-label">LinkedIn Network</span>
-                  <span class="contact-card-val">linkedin.com/in/aanyaahuja</span>
-                </div>
-              </a>
-
-              <a href="https://instagram.com/aanyaahuja" target="_blank" rel="noopener noreferrer" class="contact-item-card">
-                <div class="contact-card-icon">📷</div>
-                <div>
-                  <span class="contact-card-label">Visual Journal</span>
-                  <span class="contact-card-val">instagram.com/aanyaahuja</span>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Column: Validated Contact Form -->
-          <div class="contact-form-card">
-            <form id="contact-form" novalidate>
-              
-              <div id="form-status-box" class="form-status-box" role="alert"></div>
-
-              <div class="form-group">
-                <label for="contact-name" class="form-label">Your Name</label>
-                <input type="text" id="contact-name" class="form-input" placeholder="e.g. Alex Sharma" required>
-                <div id="err-name" class="form-error-msg"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-email" class="form-label">Email Address</label>
-                <input type="email" id="contact-email" class="form-input" placeholder="e.g. alex@example.com" required>
-                <div id="err-email" class="form-error-msg"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-message" class="form-label">Message</label>
-                <textarea id="contact-message" class="form-textarea" placeholder="Tell me about your project, idea, or just say hi..." required></textarea>
-                <div id="err-message" class="form-error-msg"></div>
-              </div>
-
-              <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-                SEND MESSAGE
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-            </form>
-          </div>
-
-        </div>
-      </section>
-
-    </main>
+    <!-- Drag / Swipe Hint & Milestones Link -->
+    <div class="orbit-drag-hint" id="orbit-drag-hint" style="flex-wrap:wrap; justify-content:center; gap:14px; pointer-events:auto;">
+      <span class="drag-hint-text">⟷ Drag or swipe horizontally to rotate</span>
+      <button type="button" id="btn-open-achievements-chronicle" class="editorial-text-link" style="font-size:11px;">View Full Milestones Chronicle (Incl. TeamRhomb Top 40) →</button>
+    </div>
 
     <!-- ====================================================================
-         FOOTER
+         UNFRAMED CERTIFICATE DETAIL VIEW
          ==================================================================== -->
-    <footer class="site-footer" role="contentinfo">
-      <div class="footer-inner">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <h3>AANYA — THE UNKNOWN FILE</h3>
-            <p>"Curious by nature. Always becoming."</p>
+    <div class="certificate-glass-modal" id="certificate-glass-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-backdrop-blur" id="modal-backdrop-blur"></div>
+      
+      <div class="modal-glass-container" id="modal-glass-container">
+        <!-- Close Button -->
+        <button class="modal-close-btn" id="btn-close-cert-modal" type="button" aria-label="Close Certificate View" title="Close [ESC]">
+          <span class="modal-close-icon">✕</span>
+          <span class="modal-close-text">Close</span>
+          <span class="modal-close-key">[ESC]</span>
+        </button>
+
+        <div class="modal-inner-grid">
+          <!-- Unframed High-Resolution Certificate Image -->
+          <div class="modal-cert-preview">
+            <div class="cert-img-wrap" id="modal-cert-img-wrap">
+              <img id="modal-cert-image" src="assets/cert_worldquant_gold.png" alt="Certificate of Accomplishment">
+              <div class="cert-glass-sheen"></div>
+            </div>
           </div>
 
-          <nav class="footer-nav" aria-label="Footer Navigation">
-            <a href="#about" class="footer-link">About</a>
-            <a href="#skills" class="footer-link">Skills</a>
-            <a href="#hobbies" class="footer-link">Hobbies</a>
-            <a href="#achievements" class="footer-link">Achievements</a>
-            <a href="#projects" class="footer-link">Projects</a>
-            <a href="#contact" class="footer-link">Contact</a>
-          </nav>
-        </div>
+          <!-- Editorial Certificate Details -->
+          <div class="modal-cert-details">
+            <div class="modal-badge-row">
+              <span class="cert-category-badge" id="modal-cert-badge">QUANTITATIVE FINANCE</span>
+              <span class="cert-date-badge" id="modal-cert-date">2026</span>
+            </div>
 
-        <div class="footer-bottom">
-          <span>&copy; 2026 Aanya. All rights reserved. Case No. 001.</span>
-          <button class="btn-back-to-top" id="btn-back-to-top" aria-label="Back to Top">
-            Back to Top
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </button>
+            <h3 class="modal-cert-title" id="modal-cert-title">Certificate of Accomplishment — GOLD LEVEL</h3>
+            <h4 class="modal-cert-org" id="modal-cert-org">WorldQuant BRAIN · WorldQuant Challenge®</h4>
+
+            <div class="modal-divider"></div>
+
+            <p class="modal-cert-desc" id="modal-cert-desc">
+              Awarded for quantitative financial modeling, statistical algorithm design, and achieving Gold Level distinction in the WorldQuant Challenge®.
+            </p>
+
+            <div class="modal-section-label">AREAS RECOGNIZED</div>
+            <div class="modal-skills-list" id="modal-cert-skills"></div>
+
+            <div class="modal-signatory-wrap" id="modal-cert-signatory-wrap">
+              <span class="sign-label">AUTHORITY & SIGNATORY</span>
+              <span class="sign-val" id="modal-cert-signatory">Nitish Maini, Chief Strategy Officer of WorldQuant</span>
+            </div>
+
+            <!-- In-Modal Cycle Navigation Controls -->
+            <div class="modal-nav-controls">
+              <button class="modal-nav-btn" id="btn-modal-prev" type="button" aria-label="Previous Certificate">
+                <span>❮ Previous</span>
+              </button>
+              <div class="modal-nav-counter-wrap">
+                <span class="modal-nav-counter" id="modal-nav-counter">01 / 05</span>
+              </div>
+              <button class="modal-nav-btn" id="btn-modal-next" type="button" aria-label="Next Certificate">
+                <span>Next ❯</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </footer>
+    </div>
+  </div>
 
+  <!-- ========================================================================
+       5. CARD-FREE EDITORIAL TYPOGRAPHY & SECTION REVEAL STAGE
+       Full-bleed warm obsidian veil over the 3D study room; no cards or boxes.
+       ======================================================================== -->
+  <div id="inspection-overlay" class="editorial-reveal-stage" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="editorial-flow-assembly" id="dossier-physical-assembly">
+      <!-- Borderless Editorial Return Bar -->
+      <div class="editorial-return-bar" id="dossier-return-bar">
+        <button class="editorial-return-btn" id="btn-return-dossier" type="button" title="Return to 360° Study Room [ESC]">
+          <span class="return-arrow">⤹</span>
+          <span class="return-text">Explore the Study Room</span>
+          <span class="return-key">[ESC]</span>
+        </button>
+        <button class="editorial-quick-close" id="btn-close-inspection" type="button" aria-label="Return to Room">✕</button>
+      </div>
+
+      <!-- Unboxed Editorial Typography Container -->
+      <div class="editorial-scroll-region" id="dossier-document-sheet">
+        <div id="inspection-card-body"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Application Script -->
